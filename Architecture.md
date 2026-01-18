@@ -76,7 +76,7 @@ graph TD
 hx2go re-implements the Haxe standard library, generally we try to avoid turning the Haxe standard library into go externs. Consider the following:
 - You want to implement ``println`` of ``Sys.hx``.
 - You first extern the parts of Go's standard library that you need to implement the Haxe counterpart.
-```
+```hx
 @:go.StructAccess({ name: "fmt", imports: ["fmt"] })
 extern class Fmt {
     public static function println(e: haxe.Rest<Dynamic>): Void;
