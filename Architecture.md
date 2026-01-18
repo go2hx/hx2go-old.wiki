@@ -26,6 +26,52 @@ The context contains a cache of these modules as modules are compiled recursivel
 - `Iterator` is built.
 - `Array` is built.
 
+### Diagram
+For your convenience we have provided a diagram of the architecture:
+```mermaid
+graph TD
+    Start[.dump files from Haxe Compiler] --> PC[PlatformConfig]
+    PC --> Parse[Parsing Layer]
+    
+    Parse --> RP[RecordParser<br/>Parse .dump file fields]
+    Parse --> EP[ExprParser<br/>Build AST from expressions]
+    
+    RP --> Pre[Preprocessor]
+    EP --> Pre
+    
+    Pre --> Trans[Transformer]
+    Trans --> Transl[Translator]
+    Transl --> Write[Write Go Files]
+    
+    subgraph Legend
+        L1[PlatformConfig: Configure Haxe compiler]
+        L2[Preprocessor: Ensure structural soundness]
+        L3[Transformer: Renaming, try/catch, type conversion]
+        L4[Translator: Convert AST to Go source]
+    end
+    
+    subgraph Module
+        M[Module contains:]
+        M --> Meta[Metadata]
+        M --> Passes[All Passes]
+        M --> Ctx[Context with Module Cache]
+    end
+    
+    Write --> Output[Go Source Code]
+    
+    style Start fill:#4a90e2,stroke:#333,stroke-width:3px,color:#fff
+    style PC fill:#4a90e2,stroke:#333,stroke-width:3px,color:#fff
+    style Parse fill:#f5a623,stroke:#333,stroke-width:3px,color:#000
+    style RP fill:#f5a623,stroke:#333,stroke-width:3px,color:#000
+    style EP fill:#f5a623,stroke:#333,stroke-width:3px,color:#000
+    style Pre fill:#e94b8b,stroke:#333,stroke-width:3px,color:#fff
+    style Trans fill:#50c878,stroke:#333,stroke-width:3px,color:#000
+    style Transl fill:#9b59b6,stroke:#333,stroke-width:3px,color:#fff
+    style Write fill:#e74c3c,stroke:#333,stroke-width:3px,color:#fff
+    style Output fill:#27ae60,stroke:#333,stroke-width:3px,color:#fff
+    style Module fill:#34495e,stroke:#333,stroke-width:3px,color:#fff
+```
+
 ## Standard Library
 hx2go re-implements the Haxe standard library, generally we try to avoid turning the Haxe standard library into go externs. Consider the following:
 - You want to implement ``println`` of ``Sys.hx``.
