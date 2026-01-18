@@ -2,7 +2,7 @@
 
 <div align="center">
 
-Feel free to contact us on [Discord](https://discord.gg/a4EWG9rq9d) 💬
+Feel free to contact us on [Discord](https://discord.gg/a4EWG9rq9d)
 
 <br>
 
