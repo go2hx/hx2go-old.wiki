@@ -1,14 +1,14 @@
 # Externs in hx2go
 While working with hx2go you may very often want to use existing Go code, hx2go supports externs which allow you to alter code generation in a way to interface with existing code.
 
-## @:go.StructAccess
-`StructAccess` is the primary way of defining the options for extern classes.
+## @:go.TypeAccess
+`TypeAccess` is the primary way of defining the options for extern classes.
 
 ### name
 The name parameter is used differently depending on the context:
 - When using a static function it will be used as the field on which the function is defined.
 ```hx
-@:go.StructAccess({ name: "fmt", imports: ["fmt"] })
+@:go.TypeAccess({ name: "fmt", imports: ["fmt"] })
 extern class Fmt {
     public static function println(e: haxe.Rest<Dynamic>): Void;
 }
@@ -17,7 +17,7 @@ Fmt.println("Hello World!"); // results in `fmt.Println("Hello World!");
 ```
 - On instance fields, it will assumed that a receiver is defined on the go-side.
 ```hx
-@:go.StructAccess({ name: "*Track" })
+@:go.TypeAccess({ name: "*Track" })
 extern class Track {
     function play(): Void;
 }
@@ -41,7 +41,7 @@ This option is enabled by default, it will capitalize the first letter of each f
 ### topLevel
 Should only be used with static functions, useful if you want to extern functions which are defined in the global scope.
 ```hx
-@:go.StructAccess({ topLevel: true, transformName: false })
+@:go.TypeAccess({ topLevel: true, transformName: false })
 extern class Go {
    public static function int(x: Any): GoInt;
 }
