@@ -29,7 +29,7 @@ foo.play(); // results in foo.Play()
 **NOTE:** you are allowed to use a pointer as the name (in this case ``*Track``)
 
 ### imports
-Usually you are writing externs for a package, in this case you may use the ``imports`` parameter to provide a list of libraries which should be imported, note that duplicates will automatically be removed. Below is an example which will result in `import "fmt"` inside of go.
+Usually you are writing externs for a package, in this case you may use the ``imports`` parameter to provide a list of libraries which should be imported, note that duplicates will automatically be removed. Below is an example which will result in `import "unicode"` inside of go.
 ```hx
 @:go.StructAccess({ imports: ["unicode"] })
 extern class Unicode {}
