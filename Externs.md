@@ -76,3 +76,32 @@ Please note the following:
 - You should be careful about using types or functions without providing them inside of the argument list, while it may seem fine at first your code could potentially break if inlined or DCE'd.
      - GOOD: `Syntax.code("{0} * 2.0", getSum());`
      - BAD: `Syntax.code("getSum() * 2.0");`
+
+## go.Pointer<T>
+This type can be used to represent a pointer, they work as you expect and can be used outside of externs. 
+```hx
+var num: Int = 3;
+var ptr: Pointer<Int> = Pointer.addressOf(num);
+Fmt.println(ptr, ptr.value);
+```
+**note:** You should ensure that the input to `addressOf` is not a literal.  
+
+## go.Tuple<T>
+This type can be used to model multi-return-types (MRTs), hx2go will do the required transformations whenever the return type of an extern function is set to it. Normally, MRTs have very strict usage patterns which have been made way less strict inside of Haxe: you may assign, pass around or otherwise do anything you'd normally do with a return type. The primary limitation is that tuples cannot be instantiated outside of externs.
+
+```hx
+@:go.TypeAccess({ name: "os", imports: ["os"] })
+extern class OS {
+    static function open(path: String): Tuple<{ handle: File, err: Error }>;
+}
+```
+```hx
+var file = OS.open("test.txt");
+if (file.error != null) {
+   Fmt.println("Something went wrong!", file.error);
+}
+
+Fmt.println("File open!", file.handle);
+```
+
+Note that the naming inside of the tuple type doesn't map to named return types, everything depends on the order in which the fields are defined.
