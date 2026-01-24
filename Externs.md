@@ -105,3 +105,30 @@ Fmt.println("File open!", file.handle);
 ```
 
 Note that the naming inside of the tuple type doesn't map to named return types, everything depends on the order in which the fields are defined.
+
+## @:structInit
+Whenever you combine `@:go.TypeAccess` with `@:structInit` it will be detected as a struct, this means that the following:
+```hx
+@:structInit
+@:go.TypeAccess({ name: "machine.PinConfig", imports: ["machine"] })
+extern class PinConfig {
+    var mode: PinMode;
+}
+```
+
+allows for:
+
+```hx
+var config: PinConfig = {
+   mode: PinMode.pinOutput
+};
+```
+
+which results in:
+
+```go
+var config machine.PinConfig = machine.PinConfig({ Mode: machine.PinOutput })
+```
+
+Just like normal, you can use the options inside of `@:go.TypeAccess` to customise the behaviour. Note that the `topLevel` option is not supported!
+
