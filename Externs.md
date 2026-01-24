@@ -77,7 +77,7 @@ Please note the following:
      - GOOD: `Syntax.code("{0} * 2.0", getSum());`
      - BAD: `Syntax.code("getSum() * 2.0");`
 
-## go.Pointer<T>
+## go.Pointer\<T\>
 This type can be used to represent a pointer, they work as you expect and can be used outside of externs. 
 ```hx
 var num: Int = 3;
@@ -86,7 +86,7 @@ Fmt.println(ptr, ptr.value);
 ```
 **note:** You should ensure that the input to `addressOf` is not a literal.  
 
-## go.Tuple<T>
+## go.Tuple\<T\>
 This type can be used to model multi-return-types (MRTs), hx2go will do the required transformations whenever the return type of an extern function is set to it. Normally, MRTs have very strict usage patterns which have been made way less strict inside of Haxe: you may assign, pass around or otherwise do anything you'd normally do with a return type. The primary limitation is that tuples cannot be instantiated outside of externs.
 
 ```hx
