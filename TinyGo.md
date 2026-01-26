@@ -18,3 +18,5 @@ If `-D build-go` is defined it will run `tinygo build`, but if `-D run-go` is de
 
 ## Supported Targets
 - arduino
+- wasm
+- wasi (https://github.com/bytecodealliance/wasmtime)
