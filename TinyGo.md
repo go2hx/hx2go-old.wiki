@@ -1,4 +1,4 @@
-# hx2go + TinyGo
+# TinyGo + hx2go
 hx2go supports TinyGo, allowing you to target various microcontrollers and IoT-devices.
 https://tinygo.org/docs/
 
