@@ -36,7 +36,7 @@ extern class Unicode {}
 ```
 
 ### transformName
-This option is enabled by default, it will capitalize the first letter of each field. An extern function with the name ``println`` would become ``Println`` inside of go, if disabled, it would stay as ``println``.
+This option is enabled by default, it will capitalize the first letter of each field. An extern function with the name ``println`` would become ``Println`` inside of go (First letter capitalization denotes that the field is public), if disabled, it would stay as ``println`` (private access in Go).
 
 ### topLevel
 Should only be used with static functions, useful if you want to extern functions which are defined in the global scope.
@@ -48,7 +48,7 @@ extern class Go {
 ```
 
 ## Syntax.code(String, ...)
-In special cases you may want to use special syntax which isn't usually available. This functions take in a string (format) and arguments that should be used inside of the format. Below is an example of ``go.Pointer``:
+In special cases where you want to inject code into the end target, and allow using special syntax which isn't usually available in Haxe code. This functions take in a string (format) and arguments that should be used inside of the format. Below is an example of ``go.Pointer``:
 ```hx
 abstract Pointer<T> {
 
