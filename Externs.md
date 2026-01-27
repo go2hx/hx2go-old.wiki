@@ -84,7 +84,7 @@ var num: Int = 3;
 var ptr: Pointer<Int> = Pointer.addressOf(num);
 Fmt.println(ptr, ptr.value);
 ```
-**note:** You should ensure that the input to `addressOf` is not a literal.  
+**NOTE:** You should avoid passing a literal to `addressOf`, it may not work as expected.
 
 ## go.Tuple\<T\>
 This type can be used to model multi-return-types (MRTs), hx2go will do the required transformations whenever the return type of an extern function is set to it. Normally, MRTs have very strict usage patterns which have been made way less strict inside of Haxe: you may assign, pass around or otherwise do anything you'd normally do with a return type. The primary limitation is that tuples cannot be instantiated outside of externs.
