@@ -116,6 +116,7 @@ switch OS.open(path) {
    case Err(e): Fmt.println("Failed :'(", e);
 }
 ```
+
 2. By using sure() or f()!
 ```hx
 var file = OS.open(path).sure(); // throws if it fails
@@ -134,7 +135,6 @@ if (tuple.error != null) {
 Fmt.println("Tuple result:", tuple.result);
 ```
 
-```
 ## @:structInit
 Whenever you combine `@:go.TypeAccess` with `@:structInit` it will be detected as a struct, this means that the following:
 ```hx
