@@ -117,7 +117,7 @@ switch OS.open(path) {
 }
 ```
 
-2. By using sure() or f()!
+2. By using `sure()` or `f()!`
 ```hx
 var file = OS.open(path).sure(); // throws if it fails
 // OR
