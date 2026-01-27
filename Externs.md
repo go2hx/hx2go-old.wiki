@@ -107,8 +107,8 @@ Fmt.println("File open!", file.handle);
 Note that the naming inside of the tuple type doesn't map to named return types, everything depends on the order in which the fields are defined.
 
 ## go.Result<R, E = Error>
-Just like the tuple type, the `Result<T>` type is only meant for externs. This type exists to model return types like `(*os.File, error)`
-With this type, you have 3 ways to handle errors produced by `Result<R, E>`:
+Just like the tuple type, the `Result<T>` type is only meant for externs. This type exists to model MRTs formatted like `(*os.File, error)`
+With this type, you have 3 ways to handle errors in a manner that is null-safe:
 1. By using switch statements
 ```hx
 switch OS.open(path) {
@@ -124,7 +124,7 @@ var file = OS.open(path).sure(); // throws if it fails
 var file = OS.open(path)!; // throws if it fails
 ```
 
-3. By conversion to `Tuple<T>`
+3. By conversion to `Tuple<T>` (not null-safe)
 ```hx
 final tuple = OS.open(path).tuple();
 if (tuple.error != null) {
@@ -134,6 +134,16 @@ if (tuple.error != null) {
 
 Fmt.println("Tuple result:", tuple.result);
 ```
+
+The above assumes the following extern:
+```hx
+@:go.TypeAccess({ name: "os", imports: ["os"] })
+extern class OS {
+    static function open(path: String): Result<File, Error>;
+}
+```
+
+Note that `Result<File, Error>` can be shortened to `Result<File>`.
 
 ## @:structInit
 Whenever you combine `@:go.TypeAccess` with `@:structInit` it will be detected as a struct, this means that the following:
