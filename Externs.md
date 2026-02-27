@@ -176,3 +176,6 @@ By default, extern classes will already cast like normal go types. In rare cases
 
 ## @:go.ProcessedType
 Marks the type for internal processing by the compiler, shouldn't be relevant to externs.
+
+## -D install-dep-go
+Installing your dependencies manually is quite annoying. When using this define, hx2go will automatically find all used packages and install them for you. If your library is unused, hx2go won't fetch them.
