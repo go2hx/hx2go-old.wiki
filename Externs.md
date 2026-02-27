@@ -92,7 +92,7 @@ This type can be used to model multi-return-types (MRTs), hx2go will do the requ
 ```hx
 @:go.TypeAccess({ name: "os", imports: ["os"] })
 extern class OS {
-    static function open(path: String): Tuple<{ handle: File, err: Error }>;
+    @go.Tuple("handle", "err") static function open(path: String): Tuple<{ handle: File, err: Error }>;
 }
 ```
 ```hx
@@ -104,7 +104,7 @@ if (file.error != null) {
 Fmt.println("File open!", file.handle);
 ```
 
-Note that the naming inside of the tuple type doesn't map to named return types, everything depends on the order in which the fields are defined.
+The names can be fully user defined, the order is defined in ``@:go.Tuple``, the actual order of the fields are ignored.
 
 ## go.Result<R, E = Error>
 Just like the tuple type, the `Result<T>` type is only meant for externs. This type exists to model MRTs formatted like `(*os.File, error)`
