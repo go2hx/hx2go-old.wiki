@@ -171,3 +171,8 @@ var config machine.PinConfig = machine.PinConfig({ Mode: machine.PinOutput })
 
 Just like normal, you can use the options inside of `@:go.TypeAccess` to customise the behaviour. Note that the `topLevel` option is not supported!
 
+## @:go.NativeCast
+By default, extern classes will already cast like normal go types. In rare cases you may want to cast in a normal way for non-extern classes.
+
+## @:go.ProcessedType
+Marks the type for internal processing by the compiler, shouldn't be relevant to externs.
